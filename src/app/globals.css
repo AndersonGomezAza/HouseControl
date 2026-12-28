@@ -1,0 +1,356 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* next-themes toggles a `.dark` class on <html>; Tailwind reads it here
+   instead of the OS-level `prefers-color-scheme`. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   1) PRIMITIVOS — paleta cruda en OKLCH, nunca se usan directo en componentes.
+   Generados y verificados por contraste (ver docs/design-system.md §3).
+   ========================================================================== */
+@theme {
+  --font-heading: var(--font-fraunces);
+  --font-sans: var(--font-jakarta);
+
+  /* Ember — marca / categoría "Casa" (cálido, terracota) */
+  --color-primary-50: oklch(98.5% 0.012 38);
+  --color-primary-100: oklch(95.5% 0.028 38);
+  --color-primary-200: oklch(90% 0.055 38);
+  --color-primary-300: oklch(82% 0.085 38);
+  --color-primary-400: oklch(71.5% 0.115 38);
+  --color-primary-500: oklch(61.5% 0.14 38);
+  --color-primary-600: oklch(53.5% 0.148 38);
+  --color-primary-700: oklch(45.5% 0.138 38);
+  --color-primary-800: oklch(37.5% 0.11 38);
+  --color-primary-900: oklch(30% 0.082 38);
+  --color-primary-950: oklch(20.5% 0.05 38);
+
+  /* Steel — categoría "Vehículos" */
+  --color-vehiculos-50: oklch(98.5% 0.012 241);
+  --color-vehiculos-100: oklch(95.5% 0.028 241);
+  --color-vehiculos-200: oklch(90% 0.055 241);
+  --color-vehiculos-300: oklch(82% 0.085 241);
+  --color-vehiculos-400: oklch(71.5% 0.115 241);
+  --color-vehiculos-500: oklch(61.5% 0.14 241);
+  --color-vehiculos-600: oklch(53.5% 0.148 241);
+  --color-vehiculos-700: oklch(45.5% 0.138 241);
+  --color-vehiculos-800: oklch(37.5% 0.11 241);
+  --color-vehiculos-900: oklch(30% 0.082 241);
+  --color-vehiculos-950: oklch(20.5% 0.05 241);
+
+  /* Plum — categoría "Suscripciones / vida cotidiana" */
+  --color-suscripciones-50: oklch(98.5% 0.012 305);
+  --color-suscripciones-100: oklch(95.5% 0.028 305);
+  --color-suscripciones-200: oklch(90% 0.055 305);
+  --color-suscripciones-300: oklch(82% 0.085 305);
+  --color-suscripciones-400: oklch(71.5% 0.115 305);
+  --color-suscripciones-500: oklch(61.5% 0.14 305);
+  --color-suscripciones-600: oklch(53.5% 0.148 305);
+  --color-suscripciones-700: oklch(45.5% 0.138 305);
+  --color-suscripciones-800: oklch(37.5% 0.11 305);
+  --color-suscripciones-900: oklch(30% 0.082 305);
+  --color-suscripciones-950: oklch(20.5% 0.05 305);
+
+  /* Moss — categoría "Finanzas personales" */
+  --color-finanzas-50: oklch(98.5% 0.012 152);
+  --color-finanzas-100: oklch(95.5% 0.028 152);
+  --color-finanzas-200: oklch(90% 0.055 152);
+  --color-finanzas-300: oklch(82% 0.085 152);
+  --color-finanzas-400: oklch(71.5% 0.115 152);
+  --color-finanzas-500: oklch(61.5% 0.14 152);
+  --color-finanzas-600: oklch(53.5% 0.148 152);
+  --color-finanzas-700: oklch(45.5% 0.138 152);
+  --color-finanzas-800: oklch(37.5% 0.11 152);
+  --color-finanzas-900: oklch(30% 0.082 152);
+  --color-finanzas-950: oklch(20.5% 0.05 152);
+
+  /* Rose — estado de error/destructivo */
+  --color-destructive-50: oklch(97.5% 0.02 25);
+  --color-destructive-100: oklch(94.5% 0.045 25);
+  --color-destructive-300: oklch(80% 0.12 25);
+  --color-destructive-600: oklch(52% 0.19 25);
+  --color-destructive-700: oklch(44% 0.18 25);
+  --color-destructive-900: oklch(28% 0.1 25);
+  --color-destructive-950: oklch(20% 0.07 25);
+
+  /* Gold — estado de aviso/pendiente */
+  --color-warning-50: oklch(97.5% 0.02 85);
+  --color-warning-100: oklch(94.5% 0.05 85);
+  --color-warning-300: oklch(80% 0.11 85);
+  --color-warning-600: oklch(60% 0.15 85);
+  --color-warning-700: oklch(50% 0.145 85);
+  --color-warning-900: oklch(30% 0.09 85);
+  --color-warning-950: oklch(22% 0.06 85);
+
+  /* Stone — neutros con tinte cálido (nunca gris puro) */
+  --color-stone-50: oklch(98.5% 0.004 60);
+  --color-stone-100: oklch(96.5% 0.006 60);
+  --color-stone-150: oklch(93% 0.007 60);
+  --color-stone-200: oklch(89.5% 0.008 60);
+  --color-stone-300: oklch(82% 0.009 60);
+  --color-stone-400: oklch(68% 0.01 60);
+  --color-stone-450: oklch(65% 0.01 60);
+  --color-stone-500: oklch(55% 0.011 60);
+  --color-stone-550: oklch(48% 0.01 60);
+  --color-stone-600: oklch(45.5% 0.011 60);
+  --color-stone-700: oklch(37.5% 0.011 60);
+  --color-stone-800: oklch(28.5% 0.011 60);
+  --color-stone-900: oklch(20.5% 0.01 60);
+  --color-stone-950: oklch(14.5% 0.008 60);
+
+  /* Radios — escala derivada de una sola base */
+  --radius: 0.75rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* Sombras — tintadas con el neutro cálido en vez de negro puro.
+     En modo oscuro se usan muy atenuadas: la elevación la da la superficie
+     (--card más clara que --background), no la sombra. */
+  --shadow-xs: 0 1px 2px 0 oklch(20.5% 0.01 60 / 0.05);
+  --shadow-sm: 0 1px 3px 0 oklch(20.5% 0.01 60 / 0.08), 0 1px 2px -1px oklch(20.5% 0.01 60 / 0.06);
+  --shadow-md: 0 6px 16px -4px oklch(20.5% 0.01 60 / 0.12), 0 2px 6px -2px oklch(20.5% 0.01 60 / 0.06);
+  --shadow-lg: 0 16px 32px -8px oklch(20.5% 0.01 60 / 0.16), 0 4px 10px -4px oklch(20.5% 0.01 60 / 0.08);
+}
+
+/* ==========================================================================
+   2) SEMÁNTICOS — lo único que deberían usar los componentes
+   (bg-background, text-foreground, bg-primary, bg-category-casa-bg, etc.)
+   ========================================================================== */
+:root {
+  --background: var(--color-stone-50);
+  --foreground: var(--color-stone-900);
+
+  --card: oklch(100% 0 0);
+  --card-foreground: var(--color-stone-900);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: var(--color-stone-900);
+
+  --primary: var(--color-primary-600);
+  --primary-foreground: oklch(100% 0 0);
+  --secondary: var(--color-stone-100);
+  --secondary-foreground: var(--color-stone-900);
+  --muted: var(--color-stone-100);
+  --muted-foreground: var(--color-stone-600);
+  --accent: var(--color-stone-150);
+  --accent-foreground: var(--color-stone-900);
+
+  --destructive: var(--color-destructive-600);
+  --destructive-foreground: oklch(100% 0 0);
+
+  --border: var(--color-stone-200);
+  --input: var(--color-stone-450);
+  --ring: var(--color-primary-600);
+
+  /* Estados (con fondo suave + borde + texto, nunca solo color) */
+  --success: var(--color-finanzas-600);
+  --success-foreground: oklch(100% 0 0);
+  --success-bg: var(--color-finanzas-100);
+  --success-border: var(--color-finanzas-300);
+  --success-text: var(--color-finanzas-700);
+
+  --warning: var(--color-warning-600);
+  --warning-foreground: var(--color-stone-950);
+  --warning-bg: var(--color-warning-100);
+  --warning-border: var(--color-warning-300);
+  --warning-text: var(--color-warning-700);
+
+  --info: var(--color-vehiculos-600);
+  --info-foreground: oklch(100% 0 0);
+  --info-bg: var(--color-vehiculos-100);
+  --info-border: var(--color-vehiculos-300);
+  --info-text: var(--color-vehiculos-700);
+
+  /* Categorías — el dot/ícono usa -dot, el texto -text, el fondo del badge -bg */
+  --category-casa-dot: var(--color-primary-600);
+  --category-casa-text: var(--color-primary-700);
+  --category-casa-bg: var(--color-primary-100);
+  --category-casa-border: var(--color-primary-300);
+
+  --category-vehiculos-dot: var(--color-vehiculos-600);
+  --category-vehiculos-text: var(--color-vehiculos-700);
+  --category-vehiculos-bg: var(--color-vehiculos-100);
+  --category-vehiculos-border: var(--color-vehiculos-300);
+
+  --category-suscripciones-dot: var(--color-suscripciones-600);
+  --category-suscripciones-text: var(--color-suscripciones-700);
+  --category-suscripciones-bg: var(--color-suscripciones-100);
+  --category-suscripciones-border: var(--color-suscripciones-300);
+
+  --category-finanzas-dot: var(--color-finanzas-600);
+  --category-finanzas-text: var(--color-finanzas-700);
+  --category-finanzas-bg: var(--color-finanzas-100);
+  --category-finanzas-border: var(--color-finanzas-300);
+}
+
+.dark {
+  --background: var(--color-stone-950);
+  --foreground: var(--color-stone-50);
+
+  --card: var(--color-stone-900);
+  --card-foreground: var(--color-stone-50);
+  --popover: var(--color-stone-900);
+  --popover-foreground: var(--color-stone-50);
+
+  --primary: var(--color-primary-600);
+  --primary-foreground: oklch(100% 0 0);
+  --secondary: var(--color-stone-800);
+  --secondary-foreground: var(--color-stone-50);
+  --muted: var(--color-stone-800);
+  --muted-foreground: var(--color-stone-400);
+  --accent: var(--color-stone-800);
+  --accent-foreground: var(--color-stone-50);
+
+  --destructive: var(--color-destructive-600);
+  --destructive-foreground: oklch(100% 0 0);
+
+  --border: var(--color-stone-800);
+  --input: var(--color-stone-550);
+  --ring: var(--color-primary-500);
+
+  --success-bg: var(--color-finanzas-900);
+  --success-border: var(--color-finanzas-700);
+  --success-text: var(--color-finanzas-300);
+
+  --warning-bg: var(--color-warning-900);
+  --warning-border: var(--color-warning-700);
+  --warning-text: var(--color-warning-300);
+
+  --info-bg: var(--color-vehiculos-900);
+  --info-border: var(--color-vehiculos-700);
+  --info-text: var(--color-vehiculos-300);
+
+  --category-casa-text: var(--color-primary-300);
+  --category-casa-bg: var(--color-primary-900);
+  --category-casa-border: var(--color-primary-700);
+
+  --category-vehiculos-text: var(--color-vehiculos-300);
+  --category-vehiculos-bg: var(--color-vehiculos-900);
+  --category-vehiculos-border: var(--color-vehiculos-700);
+
+  --category-suscripciones-text: var(--color-suscripciones-300);
+  --category-suscripciones-bg: var(--color-suscripciones-900);
+  --category-suscripciones-border: var(--color-suscripciones-700);
+
+  --category-finanzas-text: var(--color-finanzas-300);
+  --category-finanzas-bg: var(--color-finanzas-900);
+  --category-finanzas-border: var(--color-finanzas-700);
+
+  --shadow-xs: 0 1px 2px 0 oklch(0% 0 0 / 0.2);
+  --shadow-sm: 0 1px 3px 0 oklch(0% 0 0 / 0.3);
+  --shadow-md: 0 6px 16px -4px oklch(0% 0 0 / 0.4);
+  --shadow-lg: 0 16px 32px -8px oklch(0% 0 0 / 0.5);
+}
+
+/* Reexporta los semánticos bajo el namespace --color-* que Tailwind usa para
+   generar utilidades (bg-background, text-foreground...). @theme inline hace
+   que la utilidad relea la variable en runtime, por eso `.dark` puede
+   sobreescribirla sin duplicar clases. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-bg: var(--success-bg);
+  --color-success-border: var(--success-border);
+  --color-success-text: var(--success-text);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-border: var(--warning-border);
+  --color-warning-text: var(--warning-text);
+
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-bg: var(--info-bg);
+  --color-info-border: var(--info-border);
+  --color-info-text: var(--info-text);
+
+  --color-category-casa-dot: var(--category-casa-dot);
+  --color-category-casa-text: var(--category-casa-text);
+  --color-category-casa-bg: var(--category-casa-bg);
+  --color-category-casa-border: var(--category-casa-border);
+
+  --color-category-vehiculos-dot: var(--category-vehiculos-dot);
+  --color-category-vehiculos-text: var(--category-vehiculos-text);
+  --color-category-vehiculos-bg: var(--category-vehiculos-bg);
+  --color-category-vehiculos-border: var(--category-vehiculos-border);
+
+  --color-category-suscripciones-dot: var(--category-suscripciones-dot);
+  --color-category-suscripciones-text: var(--category-suscripciones-text);
+  --color-category-suscripciones-bg: var(--category-suscripciones-bg);
+  --color-category-suscripciones-border: var(--category-suscripciones-border);
+
+  --color-category-finanzas-dot: var(--category-finanzas-dot);
+  --color-category-finanzas-text: var(--category-finanzas-text);
+  --color-category-finanzas-bg: var(--category-finanzas-bg);
+  --color-category-finanzas-border: var(--category-finanzas-border);
+}
+
+/* ==========================================================================
+   3) BASE
+   ========================================================================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight text-foreground;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-200);
+    color: var(--color-primary-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  /* Cifras monetarias / fechas: alineadas en tablas y listas */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
