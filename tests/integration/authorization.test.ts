@@ -151,7 +151,6 @@ describe("Autorización negativa — Server Actions de ítems (scopedWhere)", ()
       dueDate: new Date().toISOString(),
       recurrence: "NONE",
       recurrenceIntervalDays: null,
-      notifyDaysBefore: 3,
       notifyChannel: "EMAIL",
       notes: null,
       ...overrides,

@@ -37,7 +37,6 @@ import { DURATION, EASE_OUT } from "@/lib/motion";
 import type { Category, HouseholdMember, ReminderItem } from "@/lib/mock-data";
 import {
   NOTIFY_CHANNEL_LABEL,
-  NOTIFY_DAYS_OPTIONS,
   RECURRENCE_LABEL,
   itemFormSchema,
   toItemPayload,
@@ -73,8 +72,7 @@ function buildDefaultValues(
       dueDate: toDateInputValue(new Date()),
       recurrence: "NONE",
       recurrenceIntervalDays: "",
-      notifyDaysBefore: "3",
-      notifyChannel: "EMAIL",
+      notifyChannel: "BOTH",
       notes: "",
     };
   }
@@ -89,7 +87,6 @@ function buildDefaultValues(
     recurrenceIntervalDays: item.recurrenceIntervalDays
       ? String(item.recurrenceIntervalDays)
       : "",
-    notifyDaysBefore: String(item.notifyDaysBefore),
     notifyChannel: item.notifyChannel,
     notes: item.notes ?? "",
   };
@@ -342,33 +339,9 @@ export function ItemFormDialog({
               )}
             </AnimatePresence>
 
-            <FormField
-              control={form.control}
-              name="notifyDaysBefore"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Avisar con anticipación</FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <FormControl>
-                      <SelectTrigger className="w-full">
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {NOTIFY_DAYS_OPTIONS.map((days) => (
-                        <SelectItem key={days} value={String(days)}>
-                          {days} día{days === 1 ? "" : "s"} antes
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormDescription>
-                    Cuántos días antes del vencimiento llega el recordatorio.
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            <p className="text-sm text-muted-foreground">
+              Se avisa automáticamente 1 semana, 3 días y 1 día antes del vencimiento.
+            </p>
 
             <FormField
               control={form.control}

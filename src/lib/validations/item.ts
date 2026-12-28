@@ -14,7 +14,6 @@ export const itemActionSchema = z.object({
   dueDate: z.coerce.date(),
   recurrence: z.enum(["NONE", "MONTHLY", "YEARLY", "CUSTOM_DAYS"]),
   recurrenceIntervalDays: z.number().int().positive().optional().nullable(),
-  notifyDaysBefore: z.number().int().min(1).max(60),
   notifyChannel: z.enum(["EMAIL", "WHATSAPP", "BOTH"]),
   notes: z.string().max(300, "Máximo 300 caracteres").optional().nullable(),
 });

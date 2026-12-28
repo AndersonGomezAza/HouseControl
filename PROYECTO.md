@@ -157,8 +157,9 @@ model ReminderItem {
   dueDate                DateTime
   recurrence             RecurrenceType  @default(NONE)
   recurrenceIntervalDays Int?            // solo si recurrence = CUSTOM_DAYS
-  notifyDaysBefore       Int             @default(3)
-  notifyChannel          NotifyChannel   @default(EMAIL)
+  // Ya no es configurable por ítem: todo ítem avisa en 3 hitos fijos antes
+  // del vencimiento (7, 3 y 1 día) — ver src/lib/notifications/due-reminders.ts.
+  notifyChannel          NotifyChannel   @default(BOTH)
   status                 ItemStatus      @default(PENDING)
   paidAt                 DateTime?
   createdAt              DateTime        @default(now())
@@ -307,10 +308,11 @@ npm run build && npm start   # build de producción local
 - `npm run lint` — ESLint sin errores.
 - `npx vitest run` — unit tests (recurrencia, idempotencia de notificaciones, validaciones zod).
 - `npx playwright test` — e2e (login, crear ítem, marcar pagado, ver dashboard).
-- Manual: registrar hogar → invitar un miembro → crear un ítem con `notifyDaysBefore` alto
-  → confirmar que aparece en el dashboard → llamar manualmente
-  `GET /api/cron/reminders` con el header `Authorization: Bearer <CRON_SECRET>` →
-  confirmar que llega el email (con `RESEND_API_KEY` configurado) y que una segunda
+- Manual: registrar hogar → invitar un miembro → crear un ítem con vencimiento dentro de
+  7 días (así ya cae en el primer hito fijo de aviso) → confirmar que aparece en el
+  dashboard → llamar manualmente `GET /api/cron/reminders` con el header
+  `Authorization: Bearer <CRON_SECRET>` →
+  confirmar que llega el email (con `GMAIL_USER`/`GMAIL_APP_PASSWORD` configurados) y que una segunda
   llamada el mismo día no reenvía (revisar `NotificationLog`).
 
 ## 7. Pendientes manuales del usuario (fuera del alcance de los agentes)

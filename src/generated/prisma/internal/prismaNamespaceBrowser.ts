@@ -169,7 +169,6 @@ export const ReminderItemScalarFieldEnum = {
   dueDate: 'dueDate',
   recurrence: 'recurrence',
   recurrenceIntervalDays: 'recurrenceIntervalDays',
-  notifyDaysBefore: 'notifyDaysBefore',
   notifyChannel: 'notifyChannel',
   status: 'status',
   paidAt: 'paidAt',

@@ -2,7 +2,7 @@
  * Cliente de WhatsApp Cloud API oficial de Meta (sin SDK de terceros, decisión
  * explícita del usuario — ver PROYECTO.md §3.3 punto 6). Mismo patrón de
  * "fallar en silencio si faltan credenciales" que `src/lib/mail.ts` con
- * `RESEND_API_KEY`: en este entorno de desarrollo el usuario aún no ha hecho
+ * `GMAIL_USER`/`GMAIL_APP_PASSWORD`: en este entorno de desarrollo el usuario aún no ha hecho
  * la verificación de Meta Business, así que `WHATSAPP_CLOUD_API_TOKEN` y
  * `WHATSAPP_PHONE_NUMBER_ID` están vacíos — la función debe registrar un log
  * claro y devolver `{ ok: false }` sin lanzar, para no romper el cron.

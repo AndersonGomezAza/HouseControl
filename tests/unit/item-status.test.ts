@@ -16,7 +16,6 @@ function buildItem(overrides: Partial<ReminderItem> = {}): ReminderItem {
     currency: "COP",
     dueDate: NOW,
     recurrence: "NONE",
-    notifyDaysBefore: 3,
     notifyChannel: "EMAIL",
     status: "PENDING",
     createdAt: NOW,

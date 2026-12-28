@@ -26,6 +26,7 @@ import {
   cancelInviteAction,
   inviteMemberAction,
   removeMemberAction,
+  sendMemberSummaryAction,
   toggleMemberRoleAction,
 } from "@/app/actions/household";
 import { createCategoryAction } from "@/app/actions/categories";
@@ -50,6 +51,7 @@ export function HouseholdClient({
   const router = useRouter();
   const [inviteOpen, setInviteOpen] = React.useState(false);
   const [categoryOpen, setCategoryOpen] = React.useState(false);
+  const [sendingSummaryId, setSendingSummaryId] = React.useState<string | null>(null);
 
   const canManage = currentUserRole === "ADMIN";
 
@@ -95,6 +97,17 @@ export function HouseholdClient({
     }
     toast("Miembro retirado del hogar", { description: member.name });
     router.refresh();
+  }
+
+  async function handleSendSummary(member: HouseholdMember) {
+    setSendingSummaryId(member.id);
+    const result = await sendMemberSummaryAction(member.id);
+    setSendingSummaryId(null);
+    if (!result.ok) {
+      toast.error("No se pudo enviar el resumen", { description: result.error });
+      return;
+    }
+    toast.success("Resumen enviado", { description: `Correo enviado a ${member.email}` });
   }
 
   async function handleCreateCategory(values: { label: string; icon: string }) {
@@ -156,6 +169,8 @@ export function HouseholdClient({
                   isCurrentUser={member.id === currentUserId}
                   onToggleRole={() => handleToggleRole(member)}
                   onRemove={() => handleRemove(member)}
+                  onSendSummary={() => handleSendSummary(member)}
+                  sendingSummary={sendingSummaryId === member.id}
                 />
               ))}
             </motion.div>

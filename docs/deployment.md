@@ -119,8 +119,9 @@ exactamente lo que ya documenta `.env.example` en la raíz del proyecto.
 | `DATABASE_URL` | La cadena de conexión de Neon o Vercel Postgres (sección 1). | Usa la variante con `-pooler` si es Neon. |
 | `AUTH_SECRET` | Genera uno localmente con `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` y pega el resultado. | Secreto de firma de sesión/JWT de Auth.js. No lo reutilices entre entornos. |
 | `NEXTAUTH_URL` | La URL pública que Vercel te asigna al proyecto, p. ej. `https://housecontrol.vercel.app` (o tu dominio propio si lo conectas). | Requerido por Auth.js en producción; también lo usa `src/app/actions/household.ts` y `src/lib/notifications/due-reminders.ts` para armar enlaces en los emails de invitación y recordatorio. Actualízalo si luego cambias de dominio. |
-| `RESEND_API_KEY` | Crea una cuenta gratis en [resend.com](https://resend.com) (sin tarjeta) → API Keys → "Create API Key". | Sin esta variable, `src/lib/mail.ts` detecta que no hay key y **no envía nada** (falla en silencio, no rompe la app), así que ponla si quieres que los emails realmente lleguen. |
-| `EMAIL_FROM` | Déjalo en `HouseControl <onboarding@resend.dev>` mientras no verifiques un dominio propio en Resend. | Opcional en el sentido de que tiene default en código (`src/lib/mail.ts`), pero se recomienda configurarlo explícito. Si verificas tu propio dominio en Resend, cámbialo a `HouseControl <notificaciones@tudominio.com>`. |
+| `GMAIL_USER` | Tu cuenta de Gmail completa. | Se usa Gmail SMTP en vez de Resend porque Resend exige un dominio propio verificado para enviar a terceros. |
+| `GMAIL_APP_PASSWORD` | Genera una "contraseña de aplicación" en [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) (requiere verificación en 2 pasos activada). NO es tu clave normal de Google. | Sin esta variable, `src/lib/mail.ts` detecta que falta y **no envía nada** (falla en silencio, no rompe la app). |
+| `EMAIL_FROM` | Debe coincidir con `GMAIL_USER` (Gmail rechaza/reescribe un remitente distinto al autenticado), p. ej. `HouseControl <tucorreo@gmail.com>`. | Tiene default en código (`src/lib/mail.ts`) pero se recomienda configurarlo explícito. |
 | `CRON_SECRET` | Genera cualquier cadena aleatoria larga, p. ej. con el mismo comando de `AUTH_SECRET`. | La verifica `src/app/api/cron/reminders/route.ts`; sin esta variable el endpoint del cron responde 401 siempre (por diseño, para no quedar abierto). |
 
 ### Opcionales (WhatsApp) — la app funciona sin ellas, solo con email
@@ -355,14 +356,13 @@ Marca cada punto contra tu deploy real en producción (no en local):
 - [ ] **Login real**: crear una cuenta nueva desde `/register` (esto reemplaza al seed
       en producción) y loguearse con ella funciona.
 - [ ] **Crear un ítem**: desde el dashboard/`/items`, crear un recordatorio nuevo con
-      una fecha de vencimiento próxima y `notifyDaysBefore` alto (p. ej. 30) para que
-      caiga en ventana de aviso sin esperar.
+      una fecha de vencimiento dentro de los próximos 7 días, para que ya caiga en el
+      primer hito fijo de aviso (7/3/1 días antes) sin esperar.
 - [ ] **Cron responde 200**: la prueba manual con `curl` de la sección 5 devuelve
       `200` y un JSON con `checkedItems` > 0 si creaste el ítem de prueba.
 - [ ] **Email de invitación/recordatorio llega**: revisa la bandeja (o spam) del
-      correo usado; si usaste el remitente de pruebas de Resend
-      (`onboarding@resend.dev`), confirma también en el dashboard de Resend
-      (Logs → Emails) que el envío quedó en estado "Delivered".
+      correo usado. El envío es por SMTP de Gmail (`GMAIL_USER`/`GMAIL_APP_PASSWORD`),
+      no Resend — si falla, revisa `vercel logs` buscando `[mail]` para el error exacto.
 - [ ] **Idempotencia**: correr el `curl` del cron una segunda vez el mismo día no
       vuelve a enviar el mismo email (el JSON de respuesta debe subir
       `already-logged` en vez de `sent`).

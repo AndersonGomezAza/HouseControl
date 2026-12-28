@@ -77,7 +77,6 @@ export type ReminderItem = {
   dueDate: Date;
   recurrence: RecurrenceType;
   recurrenceIntervalDays?: number;
-  notifyDaysBefore: number;
   notifyChannel: NotifyChannel;
   status: ItemStatus;
   paidAt?: Date;
@@ -245,7 +244,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 450000,
     dueDate: dayOffset(12),
     recurrence: "YEARLY",
-    notifyDaysBefore: 15,
     notifyChannel: "BOTH",
   },
   {
@@ -256,7 +254,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 95000,
     dueDate: dayOffset(-3),
     recurrence: "YEARLY",
-    notifyDaysBefore: 7,
     notifyChannel: "EMAIL",
   },
   {
@@ -266,7 +263,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 1250000,
     dueDate: dayOffset(25),
     recurrence: "YEARLY",
-    notifyDaysBefore: 10,
     notifyChannel: "EMAIL",
   },
   {
@@ -276,7 +272,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 180000,
     dueDate: dayOffset(5),
     recurrence: "YEARLY",
-    notifyDaysBefore: 5,
     notifyChannel: "BOTH",
   },
   {
@@ -286,7 +281,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 45900,
     dueDate: dayOffset(2),
     recurrence: "MONTHLY",
-    notifyDaysBefore: 2,
     notifyChannel: "WHATSAPP",
   },
   {
@@ -296,7 +290,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 29900,
     dueDate: dayOffset(18),
     recurrence: "MONTHLY",
-    notifyDaysBefore: 3,
     notifyChannel: "EMAIL",
   },
   {
@@ -306,7 +299,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 23900,
     dueDate: dayOffset(-1),
     recurrence: "MONTHLY",
-    notifyDaysBefore: 3,
     notifyChannel: "EMAIL",
   },
   {
@@ -316,7 +308,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 2350000,
     dueDate: dayOffset(8),
     recurrence: "MONTHLY",
-    notifyDaysBefore: 5,
     notifyChannel: "BOTH",
   },
   {
@@ -326,7 +317,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 680000,
     dueDate: dayOffset(4),
     recurrence: "MONTHLY",
-    notifyDaysBefore: 3,
     notifyChannel: "EMAIL",
   },
   {
@@ -336,7 +326,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 69900,
     dueDate: dayOffset(40),
     recurrence: "MONTHLY",
-    notifyDaysBefore: 3,
     notifyChannel: "WHATSAPP",
   },
   {
@@ -346,7 +335,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 149900,
     dueDate: dayOffset(10),
     recurrence: "MONTHLY",
-    notifyDaysBefore: 3,
     notifyChannel: "EMAIL",
     paid: true,
   },
@@ -358,7 +346,6 @@ const SEED_ITEMS: SeedItem[] = [
     dueDate: dayOffset(60),
     recurrence: "CUSTOM_DAYS",
     recurrenceIntervalDays: 180,
-    notifyDaysBefore: 20,
     notifyChannel: "EMAIL",
   },
   {
@@ -368,7 +355,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 180000,
     dueDate: dayOffset(2),
     recurrence: "YEARLY",
-    notifyDaysBefore: 10,
     notifyChannel: "BOTH",
   },
   {
@@ -378,7 +364,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 95000,
     dueDate: dayOffset(1),
     recurrence: "MONTHLY",
-    notifyDaysBefore: 2,
     notifyChannel: "EMAIL",
   },
   {
@@ -388,7 +373,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 2100000,
     dueDate: dayOffset(0),
     recurrence: "MONTHLY",
-    notifyDaysBefore: 5,
     notifyChannel: "BOTH",
   },
   {
@@ -399,7 +383,6 @@ const SEED_ITEMS: SeedItem[] = [
     amount: 320000,
     dueDate: dayOffset(35),
     recurrence: "NONE",
-    notifyDaysBefore: 7,
     notifyChannel: "EMAIL",
   },
 ];

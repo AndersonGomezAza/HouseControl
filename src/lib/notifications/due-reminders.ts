@@ -3,29 +3,29 @@
  * canal(es), y el envío idempotente contra `NotificationLog`
  * (PROYECTO.md §3.3 punto 5). La invoca `src/app/api/cron/reminders/route.ts`.
  *
- * Selección de ítems "a punto de avisar" (requisito #3 de la tarea):
- * un ítem se avisa cuando `dueDate - notifyDaysBefore <= hoy` y su
- * `status !== PAID`. Esa resta de días varía por fila (`notifyDaysBefore` es
- * configurable por ítem), así que no es un solo `where` de Prisma expresable
- * sin SQL crudo con aritmética de intervalos — dado el volumen esperado de
- * esta app (un hogar, decenas de ítems, no miles), se trae TODO lo no pagado
- * con un filtro amplio por fecha (hasta ~120 días de anticipación posible) y
- * se filtra en memoria con `date-fns`. Si el volumen creciera mucho, esto
- * debería moverse a `prisma.$queryRaw` con
- * `due_date - (notify_days_before || ' days')::interval <= now()`.
+ * Selección de ítems "a punto de avisar": ya NO es configurable por ítem
+ * (se quitó `notifyDaysBefore`) — todo ítem no pagado avisa en 3 hitos fijos
+ * antes de su `dueDate`: 7, 3 y 1 día (`MILESTONE_DAYS`). Cada hito es un
+ * `scheduledFor` distinto (`dueDate - N días`), así que la idempotencia por
+ * `@@unique([reminderItemId, channel, scheduledFor])` ya los distingue sin
+ * cambios de schema: un ítem puede tener hasta 3 `NotificationLog` por canal
+ * a lo largo de su ciclo (uno por hito), nunca duplicados dentro del mismo.
+ * Si el cron no corrió un día, "se pone al día" la próxima corrida: se
+ * envían todos los hitos cuya fecha ya haya pasado y que no tengan log aún.
  */
-import { differenceInCalendarDays, startOfDay } from "date-fns";
+import { startOfDay, subDays } from "date-fns";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import { SentChannel, type NotifyChannel } from "@/generated/prisma/enums";
 import { sendEmail } from "@/lib/mail";
 import { ReminderNotificationEmail } from "@/emails/reminder-notification";
 import { sendWhatsAppReminder } from "@/lib/whatsapp";
-import { formatCurrency, formatShortDate } from "@/lib/format";
+import { buildDueStatusLabel, formatCurrency, formatShortDate } from "@/lib/format";
 
-/** Límite superior razonable de `notifyDaysBefore` para acotar el `where` de
- * fecha antes de filtrar en memoria (ver comentario de cabecera). */
-const MAX_LOOKAHEAD_DAYS = 120;
+/** Hitos fijos de aviso: días antes del vencimiento. El orden no importa
+ * para la lógica (se evalúan todos), solo para la legibilidad. */
+export const MILESTONE_DAYS = [7, 3, 1] as const;
+const MAX_LOOKAHEAD_DAYS = Math.max(...MILESTONE_DAYS);
 
 type DueReminderRow = Prisma.ReminderItemGetPayload<{
   include: { owner: true; category: true };
@@ -71,33 +71,24 @@ function resolveChannels(
   return channels;
 }
 
-function buildStatusLabel(dueDate: Date, now: Date): { label: string; isOverdue: boolean } {
-  const days = differenceInCalendarDays(startOfDay(dueDate), startOfDay(now));
-  if (days < 0) return { label: `Vencido hace ${Math.abs(days)} día${Math.abs(days) === 1 ? "" : "s"}.`, isOverdue: true };
-  if (days === 0) return { label: "Vence hoy.", isOverdue: false };
-  return { label: `Vence en ${days} día${days === 1 ? "" : "s"}.`, isOverdue: false };
-}
-
-/** Trae todos los `ReminderItem` no pagados cuya ventana de aviso
- * (`dueDate - notifyDaysBefore`) ya se alcanzó, con dueño y categoría
- * incluidos (se necesitan para email/WhatsApp y para la idempotencia). */
+/** Trae todos los `ReminderItem` no pagados cuyo hito de aviso más lejano
+ * (`dueDate - max(MILESTONE_DAYS)`) ya se alcanzó, con dueño y categoría
+ * incluidos (se necesitan para email/WhatsApp y para la idempotencia). Un
+ * ítem con `dueDate <= hoy + 7` ya tiene al menos el hito de 7 días
+ * disponible; cuáles de los 3 hitos realmente disparan se decide después,
+ * por ítem, en `processDueReminders`. */
 export async function getDueReminderItems(now: Date = new Date()): Promise<DueReminderRow[]> {
   const today = startOfDay(now);
   const upperBoundDueDate = new Date(today);
   upperBoundDueDate.setDate(upperBoundDueDate.getDate() + MAX_LOOKAHEAD_DAYS);
 
-  const candidates = await prisma.reminderItem.findMany({
+  return prisma.reminderItem.findMany({
     where: {
       status: { not: "PAID" },
       dueDate: { lte: upperBoundDueDate },
     },
     include: { owner: true, category: true },
     orderBy: { dueDate: "asc" },
-  });
-
-  return candidates.filter((item) => {
-    const daysUntilDue = differenceInCalendarDays(startOfDay(item.dueDate), today);
-    return daysUntilDue <= item.notifyDaysBefore;
   });
 }
 
@@ -134,7 +125,7 @@ async function sendChannelForItem(
   }
 
   const amountLabel = item.amount === null ? null : formatCurrency(Number(item.amount));
-  const { label: statusLabel, isOverdue } = buildStatusLabel(item.dueDate, now);
+  const { label: statusLabel, isOverdue } = buildDueStatusLabel(item.dueDate, now);
   const dueDateLabel = formatShortDate(item.dueDate);
 
   let sendResult: { ok: true; id: string } | { ok: false; error: string };
@@ -201,6 +192,7 @@ export async function processDueReminders(
   itemsUrl = `${process.env.NEXTAUTH_URL ?? "http://localhost:3000"}/items`,
 ): Promise<ProcessRemindersSummary> {
   const dueItems = await getDueReminderItems(now);
+  const today = startOfDay(now);
   const results: ReminderSendResult[] = [];
 
   for (const item of dueItems) {
@@ -212,9 +204,14 @@ export async function processDueReminders(
       );
     }
 
-    for (const channel of channels) {
-      const result = await sendChannelForItem(item, channel, item.dueDate, now, itemsUrl);
-      results.push(result);
+    for (const milestoneDays of MILESTONE_DAYS) {
+      const scheduledFor = startOfDay(subDays(item.dueDate, milestoneDays));
+      if (scheduledFor > today) continue; // este hito todavía no llega
+
+      for (const channel of channels) {
+        const result = await sendChannelForItem(item, channel, scheduledFor, now, itemsUrl);
+        results.push(result);
+      }
     }
   }
 

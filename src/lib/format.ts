@@ -31,6 +31,21 @@ export function formatShortDate(date: Date): string {
   return format(date, "d MMM yyyy", { locale: es });
 }
 
+/** "Vence en 3 días.", "Vence hoy.", "Vencido hace 2 días." — usado en los
+ * correos de recordatorio y en el resumen por correo (ambos necesitan la
+ * misma frase exacta, no solo el bucket de urgencia de `item-status.ts`). */
+export function buildDueStatusLabel(
+  dueDate: Date,
+  now: Date = new Date(),
+): { label: string; isOverdue: boolean } {
+  const days = differenceInCalendarDays(startOfDay(dueDate), startOfDay(now));
+  if (days < 0) {
+    return { label: `Vencido hace ${Math.abs(days)} día${Math.abs(days) === 1 ? "" : "s"}.`, isOverdue: true };
+  }
+  if (days === 0) return { label: "Vence hoy.", isOverdue: false };
+  return { label: `Vence en ${days} día${days === 1 ? "" : "s"}.`, isOverdue: false };
+}
+
 /** Valor para <input type="date"> (yyyy-MM-dd), sin desfase de zona horaria. */
 export function toDateInputValue(date: Date): string {
   return format(date, "yyyy-MM-dd");

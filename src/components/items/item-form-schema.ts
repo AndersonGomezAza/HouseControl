@@ -29,7 +29,6 @@ export const itemFormSchema = z
     dueDate: z.string().min(1, "La fecha de vencimiento es obligatoria"),
     recurrence: z.enum(["NONE", "MONTHLY", "YEARLY", "CUSTOM_DAYS"]),
     recurrenceIntervalDays: z.string().trim().optional(),
-    notifyDaysBefore: z.string().min(1, "Obligatorio"),
     notifyChannel: z.enum(["EMAIL", "WHATSAPP", "BOTH"]),
     notes: z.string().max(300, "Máximo 300 caracteres").optional(),
   })
@@ -53,7 +52,6 @@ export type ItemPayload = {
   dueDate: Date;
   recurrence: RecurrenceType;
   recurrenceIntervalDays?: number;
-  notifyDaysBefore: number;
   notifyChannel: NotifyChannel;
   notes?: string;
 };
@@ -70,13 +68,10 @@ export function toItemPayload(values: ItemFormValues): ItemPayload {
       values.recurrence === "CUSTOM_DAYS" && values.recurrenceIntervalDays
         ? Number(values.recurrenceIntervalDays)
         : undefined,
-    notifyDaysBefore: Number(values.notifyDaysBefore),
     notifyChannel: values.notifyChannel as NotifyChannel,
     notes: values.notes?.trim() || undefined,
   };
 }
-
-export const NOTIFY_DAYS_OPTIONS = [1, 2, 3, 5, 7, 10, 15, 30] as const;
 
 export const RECURRENCE_LABEL: Record<RecurrenceType, string> = {
   NONE: "Única vez",

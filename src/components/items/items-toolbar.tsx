@@ -47,22 +47,26 @@ export function ItemsToolbar({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Tabs value={categoryFilter} onValueChange={onCategoryFilterChange}>
-          <TabsList className="flex-wrap h-auto">
-            <TabsTrigger value="ALL">Todas</TabsTrigger>
-            {categories.map((category) => (
-              <TabsTrigger key={category.id} value={category.id}>
-                <span
-                  className={`size-1.5 rounded-full ${getCategoryDotClass(category.key)}`}
-                  aria-hidden="true"
-                />
-                {category.label}
+        <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <Tabs value={categoryFilter} onValueChange={onCategoryFilterChange}>
+            <TabsList className="w-max">
+              <TabsTrigger value="ALL" className="shrink-0">
+                Todas
               </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+              {categories.map((category) => (
+                <TabsTrigger key={category.id} value={category.id} className="shrink-0">
+                  <span
+                    className={`size-1.5 rounded-full ${getCategoryDotClass(category.key)}`}
+                    aria-hidden="true"
+                  />
+                  {category.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </div>
 
-        <Button onClick={onCreate} size="sm" className="sm:w-auto">
+        <Button onClick={onCreate} size="sm" className="shrink-0 sm:w-auto">
           <PlusCircle className="size-4" aria-hidden="true" />
           Nuevo recordatorio
         </Button>

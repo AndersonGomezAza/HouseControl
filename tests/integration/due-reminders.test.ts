@@ -128,10 +128,15 @@ describe("due-reminders — integración contra BD real de desarrollo", () => {
     name: string;
     amount: number | null;
     dueDate: Date;
-    notifyDaysBefore: number;
     notifyChannel: "EMAIL" | "WHATSAPP" | "BOTH";
     status: "PENDING" | "PAID" | "OVERDUE";
   }>;
+
+  /** Vence en 5 días: dentro de la ventana de [today+4, today+7] donde SOLO
+   * el hito de "7 días antes" ya se alcanzó (los otros dos quedan en el
+   * futuro) — útil para probar un único ciclo de envío sin que los 3 hitos
+   * disparen a la vez (ver MILESTONE_DAYS en due-reminders.ts). */
+  const SINGLE_MILESTONE_DUE_DATE = addDays(NOW, 5);
 
   async function createItem(overrides: ItemOverrides = {}) {
     const item = await prisma.reminderItem.create({
@@ -141,8 +146,7 @@ describe("due-reminders — integración contra BD real de desarrollo", () => {
         categoryId,
         name: `QA item ${RUN_ID}`,
         amount: 10000,
-        dueDate: NOW,
-        notifyDaysBefore: 3,
+        dueDate: SINGLE_MILESTONE_DUE_DATE,
         notifyChannel: "EMAIL",
         status: "PENDING",
         ...overrides,
@@ -170,35 +174,91 @@ describe("due-reminders — integración contra BD real de desarrollo", () => {
     });
   }
 
-  describe("getDueReminderItems — ventana de aviso (dueDate - notifyDaysBefore <= hoy)", () => {
-    it("incluye un ítem cuya ventana ya se alcanzó", async () => {
-      const item = await createItem({ dueDate: addDays(NOW, 2), notifyDaysBefore: 3 });
+  describe("getDueReminderItems — ventana de aviso (hasta el hito más lejano: dueDate <= hoy + 7)", () => {
+    it("incluye un ítem dentro de los 7 días (ya alcanzó al menos el hito de 7 días)", async () => {
+      const item = await createItem({ dueDate: addDays(NOW, 2) });
       const due = await getDueReminderItems(NOW);
       expect(due.map((i) => i.id)).toContain(item.id);
     });
 
-    it("excluye un ítem cuya ventana todavía no se alcanza", async () => {
-      const item = await createItem({ dueDate: addDays(NOW, 10), notifyDaysBefore: 3 });
+    it("excluye un ítem a más de 7 días (ningún hito alcanzado todavía)", async () => {
+      const item = await createItem({ dueDate: addDays(NOW, 10) });
       const due = await getDueReminderItems(NOW);
       expect(due.map((i) => i.id)).not.toContain(item.id);
     });
 
     it("incluye un ítem que vence exactamente hoy (borde: daysUntilDue = 0)", async () => {
-      const item = await createItem({ dueDate: NOW, notifyDaysBefore: 1 });
+      const item = await createItem({ dueDate: NOW });
       const due = await getDueReminderItems(NOW);
       expect(due.map((i) => i.id)).toContain(item.id);
     });
 
     it("incluye un ítem ya vencido (daysUntilDue negativo) mientras no esté pagado", async () => {
-      const item = await createItem({ dueDate: addDays(NOW, -5), notifyDaysBefore: 3, status: "OVERDUE" });
+      const item = await createItem({ dueDate: addDays(NOW, -5), status: "OVERDUE" });
       const due = await getDueReminderItems(NOW);
       expect(due.map((i) => i.id)).toContain(item.id);
     });
 
     it("excluye un ítem pagado aunque esté vencido", async () => {
-      const item = await createItem({ dueDate: addDays(NOW, -5), notifyDaysBefore: 3, status: "PAID" });
+      const item = await createItem({ dueDate: addDays(NOW, -5), status: "PAID" });
       const due = await getDueReminderItems(NOW);
       expect(due.map((i) => i.id)).not.toContain(item.id);
+    });
+  });
+
+  describe("hitos fijos de aviso (7, 3 y 1 día antes)", () => {
+    it("un ítem recién creado a 5 días dispara solo el hito de 7 días (los otros dos aún no llegan)", async () => {
+      allowEmailSuccessFor(OWNER_WITH_PHONE_EMAIL);
+
+      const item = await createItem({ dueDate: addDays(NOW, 5), notifyChannel: "EMAIL" });
+      const summary = await processDueReminders(NOW, ITEMS_URL);
+      const itemResults = summary.results.filter((r) => r.itemId === item.id);
+
+      expect(itemResults).toHaveLength(1);
+      expect(itemResults[0].outcome).toBe("sent");
+
+      const logs = await prisma.notificationLog.findMany({ where: { reminderItemId: item.id } });
+      expect(logs).toHaveLength(1);
+      expect(logs[0].scheduledFor.getTime()).toBe(addDays(NOW, -2).getTime()); // dueDate - 7
+    });
+
+    it("un ítem que vence hoy dispara los 3 hitos a la vez (todos ya se cumplieron)", async () => {
+      allowEmailSuccessFor(OWNER_WITH_PHONE_EMAIL);
+
+      const item = await createItem({ dueDate: NOW, notifyChannel: "EMAIL" });
+      const summary = await processDueReminders(NOW, ITEMS_URL);
+      const itemResults = summary.results.filter((r) => r.itemId === item.id);
+
+      expect(itemResults).toHaveLength(3);
+      expect(itemResults.every((r) => r.outcome === "sent")).toBe(true);
+
+      const logs = await prisma.notificationLog.findMany({ where: { reminderItemId: item.id } });
+      expect(logs).toHaveLength(3);
+      expect(logs.map((l) => l.scheduledFor.getTime()).sort()).toEqual(
+        [addDays(NOW, -7), addDays(NOW, -3), addDays(NOW, -1)].map((d) => d.getTime()).sort(),
+      );
+    });
+
+    it("una segunda corrida el mismo día no repite el hito ya enviado, pero si pasan 2 días dispara el siguiente hito", async () => {
+      allowEmailSuccessFor(OWNER_WITH_PHONE_EMAIL);
+
+      const item = await createItem({ dueDate: addDays(NOW, 5), notifyChannel: "EMAIL" });
+
+      await processDueReminders(NOW, ITEMS_URL);
+      const sameDay = await processDueReminders(NOW, ITEMS_URL);
+      expect(sameDay.results.filter((r) => r.itemId === item.id)).toHaveLength(1);
+      expect(sameDay.results.find((r) => r.itemId === item.id)?.outcome).toBe("already-logged");
+
+      // 2 días después: dueDate - 3 = hoy -> se alcanza el hito de 3 días.
+      const twoDaysLater = addDays(NOW, 2);
+      const later = await processDueReminders(twoDaysLater, ITEMS_URL);
+      const laterResults = later.results.filter((r) => r.itemId === item.id);
+      expect(laterResults).toHaveLength(2); // hito de 7 (ya logueado) + hito de 3 (nuevo)
+      expect(laterResults.find((r) => r.outcome === "sent")).toBeTruthy();
+      expect(laterResults.find((r) => r.outcome === "already-logged")).toBeTruthy();
+
+      const logs = await prisma.notificationLog.findMany({ where: { reminderItemId: item.id } });
+      expect(logs).toHaveLength(2);
     });
   });
 
@@ -209,8 +269,6 @@ describe("due-reminders — integración contra BD real de desarrollo", () => {
       const item = await createItem({
         ownerId: ownerWithoutPhoneId,
         notifyChannel: "WHATSAPP",
-        dueDate: NOW,
-        notifyDaysBefore: 1,
       });
 
       const summary = await processDueReminders(NOW, ITEMS_URL);
@@ -234,8 +292,6 @@ describe("due-reminders — integración contra BD real de desarrollo", () => {
       const item = await createItem({
         ownerId: ownerWithPhoneId,
         notifyChannel: "BOTH",
-        dueDate: NOW,
-        notifyDaysBefore: 1,
       });
 
       const summary = await processDueReminders(NOW, ITEMS_URL);
@@ -255,8 +311,6 @@ describe("due-reminders — integración contra BD real de desarrollo", () => {
       const item = await createItem({
         ownerId: ownerWithPhoneId,
         notifyChannel: "EMAIL",
-        dueDate: NOW,
-        notifyDaysBefore: 1,
       });
 
       const summary = await processDueReminders(NOW, ITEMS_URL);
@@ -270,7 +324,7 @@ describe("due-reminders — integración contra BD real de desarrollo", () => {
   describe("envío fallido: no crea NotificationLog (permite reintentar mañana)", () => {
     it("si sendEmail falla, no se crea el log y el resultado es 'failed'", async () => {
       // Mock por defecto del beforeEach ya resuelve ok:false para todos.
-      const item = await createItem({ dueDate: NOW, notifyDaysBefore: 1, notifyChannel: "EMAIL" });
+      const item = await createItem({ notifyChannel: "EMAIL" });
 
       const summary = await processDueReminders(NOW, ITEMS_URL);
       const itemResults = summary.results.filter((r) => r.itemId === item.id);
@@ -289,8 +343,6 @@ describe("due-reminders — integración contra BD real de desarrollo", () => {
 
       const item = await createItem({
         ownerId: ownerWithPhoneId,
-        dueDate: NOW,
-        notifyDaysBefore: 1,
         notifyChannel: "EMAIL",
       });
 
@@ -336,8 +388,6 @@ describe("due-reminders — integración contra BD real de desarrollo", () => {
 
       const item = await createItem({
         ownerId: ownerWithPhoneId,
-        dueDate: NOW,
-        notifyDaysBefore: 1,
         notifyChannel: "EMAIL",
       });
       await processDueReminders(NOW, ITEMS_URL);

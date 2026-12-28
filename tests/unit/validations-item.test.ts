@@ -10,7 +10,6 @@ function buildInput(overrides: Partial<ItemActionInput> = {}): ItemActionInput {
     dueDate: new Date(2026, 6, 1),
     recurrence: "YEARLY",
     recurrenceIntervalDays: null,
-    notifyDaysBefore: 15,
     notifyChannel: "BOTH",
     notes: null,
     ...overrides,
@@ -80,15 +79,6 @@ describe("itemActionSchema (validación server-side de ReminderItem)", () => {
     ).toBe(false);
   });
 
-  it("notifyDaysBefore fuera de [1, 60] es rechazado", () => {
-    expect(itemActionSchema.safeParse(buildInput({ notifyDaysBefore: 0 })).success).toBe(false);
-    expect(itemActionSchema.safeParse(buildInput({ notifyDaysBefore: 61 })).success).toBe(false);
-  });
-
-  it("notifyDaysBefore en los límites [1, 60] es aceptado", () => {
-    expect(itemActionSchema.safeParse(buildInput({ notifyDaysBefore: 1 })).success).toBe(true);
-    expect(itemActionSchema.safeParse(buildInput({ notifyDaysBefore: 60 })).success).toBe(true);
-  });
 
   it("rechaza un recurrence o notifyChannel fuera del enum permitido", () => {
     expect(

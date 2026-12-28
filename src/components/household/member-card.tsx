@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Crown, MoreVertical, ShieldOff, UserMinus } from "lucide-react";
+import { Crown, Mail, MoreVertical, ShieldOff, UserMinus } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,8 @@ type MemberCardProps = {
   isCurrentUser: boolean;
   onToggleRole: () => void;
   onRemove: () => void;
+  onSendSummary: () => void;
+  sendingSummary: boolean;
 };
 
 export function MemberCard({
@@ -30,6 +32,8 @@ export function MemberCard({
   isCurrentUser,
   onToggleRole,
   onRemove,
+  onSendSummary,
+  sendingSummary,
 }: MemberCardProps) {
   const isAdmin = member.role === "ADMIN";
 
@@ -65,36 +69,46 @@ export function MemberCard({
               <p className="truncate text-sm text-muted-foreground">{member.phone}</p>
             </div>
 
-            {canManage && !isCurrentUser && (
+            {canManage && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="ghost"
                     size="icon-sm"
                     aria-label={`Acciones para ${member.name}`}
+                    disabled={sendingSummary}
                   >
                     <MoreVertical className="size-4" aria-hidden="true" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem onSelect={onToggleRole}>
-                    {isAdmin ? (
-                      <>
-                        <ShieldOff aria-hidden="true" />
-                        Quitar rol admin
-                      </>
-                    ) : (
-                      <>
-                        <Crown aria-hidden="true" />
-                        Hacer administrador
-                      </>
-                    )}
+                  <DropdownMenuItem onSelect={onSendSummary} disabled={sendingSummary}>
+                    <Mail aria-hidden="true" />
+                    {sendingSummary ? "Enviando..." : "Enviar resumen por correo"}
                   </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive" onSelect={onRemove}>
-                    <UserMinus aria-hidden="true" />
-                    Quitar del hogar
-                  </DropdownMenuItem>
+                  {!isCurrentUser && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onSelect={onToggleRole}>
+                        {isAdmin ? (
+                          <>
+                            <ShieldOff aria-hidden="true" />
+                            Quitar rol admin
+                          </>
+                        ) : (
+                          <>
+                            <Crown aria-hidden="true" />
+                            Hacer administrador
+                          </>
+                        )}
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem variant="destructive" onSelect={onRemove}>
+                        <UserMinus aria-hidden="true" />
+                        Quitar del hogar
+                      </DropdownMenuItem>
+                    </>
+                  )}
                 </DropdownMenuContent>
               </DropdownMenu>
             )}

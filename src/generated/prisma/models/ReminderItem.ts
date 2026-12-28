@@ -29,13 +29,11 @@ export type AggregateReminderItem = {
 export type ReminderItemAvgAggregateOutputType = {
   amount: runtime.Decimal | null
   recurrenceIntervalDays: number | null
-  notifyDaysBefore: number | null
 }
 
 export type ReminderItemSumAggregateOutputType = {
   amount: runtime.Decimal | null
   recurrenceIntervalDays: number | null
-  notifyDaysBefore: number | null
 }
 
 export type ReminderItemMinAggregateOutputType = {
@@ -50,7 +48,6 @@ export type ReminderItemMinAggregateOutputType = {
   dueDate: Date | null
   recurrence: $Enums.RecurrenceType | null
   recurrenceIntervalDays: number | null
-  notifyDaysBefore: number | null
   notifyChannel: $Enums.NotifyChannel | null
   status: $Enums.ItemStatus | null
   paidAt: Date | null
@@ -70,7 +67,6 @@ export type ReminderItemMaxAggregateOutputType = {
   dueDate: Date | null
   recurrence: $Enums.RecurrenceType | null
   recurrenceIntervalDays: number | null
-  notifyDaysBefore: number | null
   notifyChannel: $Enums.NotifyChannel | null
   status: $Enums.ItemStatus | null
   paidAt: Date | null
@@ -90,7 +86,6 @@ export type ReminderItemCountAggregateOutputType = {
   dueDate: number
   recurrence: number
   recurrenceIntervalDays: number
-  notifyDaysBefore: number
   notifyChannel: number
   status: number
   paidAt: number
@@ -103,13 +98,11 @@ export type ReminderItemCountAggregateOutputType = {
 export type ReminderItemAvgAggregateInputType = {
   amount?: true
   recurrenceIntervalDays?: true
-  notifyDaysBefore?: true
 }
 
 export type ReminderItemSumAggregateInputType = {
   amount?: true
   recurrenceIntervalDays?: true
-  notifyDaysBefore?: true
 }
 
 export type ReminderItemMinAggregateInputType = {
@@ -124,7 +117,6 @@ export type ReminderItemMinAggregateInputType = {
   dueDate?: true
   recurrence?: true
   recurrenceIntervalDays?: true
-  notifyDaysBefore?: true
   notifyChannel?: true
   status?: true
   paidAt?: true
@@ -144,7 +136,6 @@ export type ReminderItemMaxAggregateInputType = {
   dueDate?: true
   recurrence?: true
   recurrenceIntervalDays?: true
-  notifyDaysBefore?: true
   notifyChannel?: true
   status?: true
   paidAt?: true
@@ -164,7 +155,6 @@ export type ReminderItemCountAggregateInputType = {
   dueDate?: true
   recurrence?: true
   recurrenceIntervalDays?: true
-  notifyDaysBefore?: true
   notifyChannel?: true
   status?: true
   paidAt?: true
@@ -271,7 +261,6 @@ export type ReminderItemGroupByOutputType = {
   dueDate: Date
   recurrence: $Enums.RecurrenceType
   recurrenceIntervalDays: number | null
-  notifyDaysBefore: number
   notifyChannel: $Enums.NotifyChannel
   status: $Enums.ItemStatus
   paidAt: Date | null
@@ -314,7 +303,6 @@ export type ReminderItemWhereInput = {
   dueDate?: Prisma.DateTimeFilter<"ReminderItem"> | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFilter<"ReminderItem"> | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.IntNullableFilter<"ReminderItem"> | number | null
-  notifyDaysBefore?: Prisma.IntFilter<"ReminderItem"> | number
   notifyChannel?: Prisma.EnumNotifyChannelFilter<"ReminderItem"> | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFilter<"ReminderItem"> | $Enums.ItemStatus
   paidAt?: Prisma.DateTimeNullableFilter<"ReminderItem"> | Date | string | null
@@ -338,7 +326,6 @@ export type ReminderItemOrderByWithRelationInput = {
   dueDate?: Prisma.SortOrder
   recurrence?: Prisma.SortOrder
   recurrenceIntervalDays?: Prisma.SortOrderInput | Prisma.SortOrder
-  notifyDaysBefore?: Prisma.SortOrder
   notifyChannel?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -365,7 +352,6 @@ export type ReminderItemWhereUniqueInput = Prisma.AtLeast<{
   dueDate?: Prisma.DateTimeFilter<"ReminderItem"> | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFilter<"ReminderItem"> | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.IntNullableFilter<"ReminderItem"> | number | null
-  notifyDaysBefore?: Prisma.IntFilter<"ReminderItem"> | number
   notifyChannel?: Prisma.EnumNotifyChannelFilter<"ReminderItem"> | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFilter<"ReminderItem"> | $Enums.ItemStatus
   paidAt?: Prisma.DateTimeNullableFilter<"ReminderItem"> | Date | string | null
@@ -389,7 +375,6 @@ export type ReminderItemOrderByWithAggregationInput = {
   dueDate?: Prisma.SortOrder
   recurrence?: Prisma.SortOrder
   recurrenceIntervalDays?: Prisma.SortOrderInput | Prisma.SortOrder
-  notifyDaysBefore?: Prisma.SortOrder
   notifyChannel?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -417,7 +402,6 @@ export type ReminderItemScalarWhereWithAggregatesInput = {
   dueDate?: Prisma.DateTimeWithAggregatesFilter<"ReminderItem"> | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeWithAggregatesFilter<"ReminderItem"> | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.IntNullableWithAggregatesFilter<"ReminderItem"> | number | null
-  notifyDaysBefore?: Prisma.IntWithAggregatesFilter<"ReminderItem"> | number
   notifyChannel?: Prisma.EnumNotifyChannelWithAggregatesFilter<"ReminderItem"> | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusWithAggregatesFilter<"ReminderItem"> | $Enums.ItemStatus
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ReminderItem"> | Date | string | null
@@ -434,7 +418,6 @@ export type ReminderItemCreateInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -458,7 +441,6 @@ export type ReminderItemUncheckedCreateInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -476,7 +458,6 @@ export type ReminderItemUpdateInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -500,7 +481,6 @@ export type ReminderItemUncheckedUpdateInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -521,7 +501,6 @@ export type ReminderItemCreateManyInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -538,7 +517,6 @@ export type ReminderItemUpdateManyMutationInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -558,7 +536,6 @@ export type ReminderItemUncheckedUpdateManyInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -588,7 +565,6 @@ export type ReminderItemCountOrderByAggregateInput = {
   dueDate?: Prisma.SortOrder
   recurrence?: Prisma.SortOrder
   recurrenceIntervalDays?: Prisma.SortOrder
-  notifyDaysBefore?: Prisma.SortOrder
   notifyChannel?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
@@ -599,7 +575,6 @@ export type ReminderItemCountOrderByAggregateInput = {
 export type ReminderItemAvgOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   recurrenceIntervalDays?: Prisma.SortOrder
-  notifyDaysBefore?: Prisma.SortOrder
 }
 
 export type ReminderItemMaxOrderByAggregateInput = {
@@ -614,7 +589,6 @@ export type ReminderItemMaxOrderByAggregateInput = {
   dueDate?: Prisma.SortOrder
   recurrence?: Prisma.SortOrder
   recurrenceIntervalDays?: Prisma.SortOrder
-  notifyDaysBefore?: Prisma.SortOrder
   notifyChannel?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
@@ -634,7 +608,6 @@ export type ReminderItemMinOrderByAggregateInput = {
   dueDate?: Prisma.SortOrder
   recurrence?: Prisma.SortOrder
   recurrenceIntervalDays?: Prisma.SortOrder
-  notifyDaysBefore?: Prisma.SortOrder
   notifyChannel?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
@@ -645,7 +618,6 @@ export type ReminderItemMinOrderByAggregateInput = {
 export type ReminderItemSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   recurrenceIntervalDays?: Prisma.SortOrder
-  notifyDaysBefore?: Prisma.SortOrder
 }
 
 export type ReminderItemScalarRelationFilter = {
@@ -822,7 +794,6 @@ export type ReminderItemCreateWithoutHouseholdInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -844,7 +815,6 @@ export type ReminderItemUncheckedCreateWithoutHouseholdInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -894,7 +864,6 @@ export type ReminderItemScalarWhereInput = {
   dueDate?: Prisma.DateTimeFilter<"ReminderItem"> | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFilter<"ReminderItem"> | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.IntNullableFilter<"ReminderItem"> | number | null
-  notifyDaysBefore?: Prisma.IntFilter<"ReminderItem"> | number
   notifyChannel?: Prisma.EnumNotifyChannelFilter<"ReminderItem"> | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFilter<"ReminderItem"> | $Enums.ItemStatus
   paidAt?: Prisma.DateTimeNullableFilter<"ReminderItem"> | Date | string | null
@@ -911,7 +880,6 @@ export type ReminderItemCreateWithoutOwnerInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -933,7 +901,6 @@ export type ReminderItemUncheckedCreateWithoutOwnerInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -977,7 +944,6 @@ export type ReminderItemCreateWithoutCategoryInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -999,7 +965,6 @@ export type ReminderItemUncheckedCreateWithoutCategoryInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -1043,7 +1008,6 @@ export type ReminderItemCreateWithoutNotificationLogsInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -1066,7 +1030,6 @@ export type ReminderItemUncheckedCreateWithoutNotificationLogsInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -1099,7 +1062,6 @@ export type ReminderItemUpdateWithoutNotificationLogsInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1122,7 +1084,6 @@ export type ReminderItemUncheckedUpdateWithoutNotificationLogsInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1141,7 +1102,6 @@ export type ReminderItemCreateManyHouseholdInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -1158,7 +1118,6 @@ export type ReminderItemUpdateWithoutHouseholdInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1180,7 +1139,6 @@ export type ReminderItemUncheckedUpdateWithoutHouseholdInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1200,7 +1158,6 @@ export type ReminderItemUncheckedUpdateManyWithoutHouseholdInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1219,7 +1176,6 @@ export type ReminderItemCreateManyOwnerInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -1236,7 +1192,6 @@ export type ReminderItemUpdateWithoutOwnerInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1258,7 +1213,6 @@ export type ReminderItemUncheckedUpdateWithoutOwnerInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1278,7 +1232,6 @@ export type ReminderItemUncheckedUpdateManyWithoutOwnerInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1297,7 +1250,6 @@ export type ReminderItemCreateManyCategoryInput = {
   dueDate: Date | string
   recurrence?: $Enums.RecurrenceType
   recurrenceIntervalDays?: number | null
-  notifyDaysBefore?: number
   notifyChannel?: $Enums.NotifyChannel
   status?: $Enums.ItemStatus
   paidAt?: Date | string | null
@@ -1314,7 +1266,6 @@ export type ReminderItemUpdateWithoutCategoryInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1336,7 +1287,6 @@ export type ReminderItemUncheckedUpdateWithoutCategoryInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1356,7 +1306,6 @@ export type ReminderItemUncheckedUpdateManyWithoutCategoryInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recurrence?: Prisma.EnumRecurrenceTypeFieldUpdateOperationsInput | $Enums.RecurrenceType
   recurrenceIntervalDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  notifyDaysBefore?: Prisma.IntFieldUpdateOperationsInput | number
   notifyChannel?: Prisma.EnumNotifyChannelFieldUpdateOperationsInput | $Enums.NotifyChannel
   status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1407,7 +1356,6 @@ export type ReminderItemSelect<ExtArgs extends runtime.Types.Extensions.Internal
   dueDate?: boolean
   recurrence?: boolean
   recurrenceIntervalDays?: boolean
-  notifyDaysBefore?: boolean
   notifyChannel?: boolean
   status?: boolean
   paidAt?: boolean
@@ -1432,7 +1380,6 @@ export type ReminderItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   dueDate?: boolean
   recurrence?: boolean
   recurrenceIntervalDays?: boolean
-  notifyDaysBefore?: boolean
   notifyChannel?: boolean
   status?: boolean
   paidAt?: boolean
@@ -1455,7 +1402,6 @@ export type ReminderItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   dueDate?: boolean
   recurrence?: boolean
   recurrenceIntervalDays?: boolean
-  notifyDaysBefore?: boolean
   notifyChannel?: boolean
   status?: boolean
   paidAt?: boolean
@@ -1478,7 +1424,6 @@ export type ReminderItemSelectScalar = {
   dueDate?: boolean
   recurrence?: boolean
   recurrenceIntervalDays?: boolean
-  notifyDaysBefore?: boolean
   notifyChannel?: boolean
   status?: boolean
   paidAt?: boolean
@@ -1486,7 +1431,7 @@ export type ReminderItemSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ReminderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "householdId" | "ownerId" | "categoryId" | "name" | "notes" | "amount" | "currency" | "dueDate" | "recurrence" | "recurrenceIntervalDays" | "notifyDaysBefore" | "notifyChannel" | "status" | "paidAt" | "createdAt" | "updatedAt", ExtArgs["result"]["reminderItem"]>
+export type ReminderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "householdId" | "ownerId" | "categoryId" | "name" | "notes" | "amount" | "currency" | "dueDate" | "recurrence" | "recurrenceIntervalDays" | "notifyChannel" | "status" | "paidAt" | "createdAt" | "updatedAt", ExtArgs["result"]["reminderItem"]>
 export type ReminderItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   household?: boolean | Prisma.HouseholdDefaultArgs<ExtArgs>
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1533,7 +1478,10 @@ export type $ReminderItemPayload<ExtArgs extends runtime.Types.Extensions.Intern
      * Solo tiene sentido si recurrence = CUSTOM_DAYS.
      */
     recurrenceIntervalDays: number | null
-    notifyDaysBefore: number
+    /**
+     * Ya no es configurable por ítem: todo ítem avisa en 3 hitos fijos antes
+     * del vencimiento (7, 3 y 1 día), ver `src/lib/notifications/due-reminders.ts`.
+     */
     notifyChannel: $Enums.NotifyChannel
     status: $Enums.ItemStatus
     paidAt: Date | null
@@ -1977,7 +1925,6 @@ export interface ReminderItemFieldRefs {
   readonly dueDate: Prisma.FieldRef<"ReminderItem", 'DateTime'>
   readonly recurrence: Prisma.FieldRef<"ReminderItem", 'RecurrenceType'>
   readonly recurrenceIntervalDays: Prisma.FieldRef<"ReminderItem", 'Int'>
-  readonly notifyDaysBefore: Prisma.FieldRef<"ReminderItem", 'Int'>
   readonly notifyChannel: Prisma.FieldRef<"ReminderItem", 'NotifyChannel'>
   readonly status: Prisma.FieldRef<"ReminderItem", 'ItemStatus'>
   readonly paidAt: Prisma.FieldRef<"ReminderItem", 'DateTime'>

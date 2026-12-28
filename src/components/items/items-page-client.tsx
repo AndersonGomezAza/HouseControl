@@ -37,9 +37,9 @@ export function ItemsPageClient({
 }: ItemsPageClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const initialCategoryKey = searchParams.get("category");
+  const categoryParam = searchParams.get("category");
   const initialCategory =
-    categories.find((c) => c.key === initialCategoryKey)?.id ?? "ALL";
+    categories.find((c) => c.key === categoryParam)?.id ?? "ALL";
 
   const categoryById = React.useMemo(
     () => new Map(categories.map((category) => [category.id, category])),
@@ -51,6 +51,20 @@ export function ItemsPageClient({
   );
 
   const [categoryFilter, setCategoryFilter] = React.useState(initialCategory);
+  // `useState(initialCategory)` solo corre al montar: si el usuario navega
+  // desde el dashboard a `/items?category=X` estando YA en `/items` (Next.js
+  // reutiliza la instancia del componente, no la remonta), el filtro se
+  // quedaba pegado en el valor viejo. Patrón "ajustar estado durante el
+  // render" de React (no un efecto, para no disparar un render en cascada
+  // ni un flash del filtro anterior): se detecta el cambio de
+  // `categoryParam` comparándolo contra el valor del render anterior y se
+  // corrige el filtro ahí mismo, antes de pintar.
+  const [prevCategoryParam, setPrevCategoryParam] = React.useState(categoryParam);
+  if (categoryParam !== prevCategoryParam) {
+    setPrevCategoryParam(categoryParam);
+    const match = categories.find((c) => c.key === categoryParam);
+    setCategoryFilter(match ? match.id : "ALL");
+  }
   const [statusFilter, setStatusFilter] = React.useState<StatusFilter>("ALL");
   const [search, setSearch] = React.useState("");
   const [dialogOpen, setDialogOpen] = React.useState(false);

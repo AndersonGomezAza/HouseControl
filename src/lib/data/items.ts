@@ -24,7 +24,6 @@ function toReminderItem(row: ReminderItemRow): ReminderItem {
     dueDate: row.dueDate,
     recurrence: row.recurrence,
     recurrenceIntervalDays: row.recurrenceIntervalDays ?? undefined,
-    notifyDaysBefore: row.notifyDaysBefore,
     notifyChannel: row.notifyChannel,
     status: row.status,
     paidAt: row.paidAt ?? undefined,

@@ -10,7 +10,6 @@ function buildValues(overrides: Partial<ItemFormValues> = {}): ItemFormValues {
     dueDate: "2026-07-01",
     recurrence: "NONE",
     recurrenceIntervalDays: "",
-    notifyDaysBefore: "3",
     notifyChannel: "EMAIL",
     notes: "",
     ...overrides,
@@ -119,10 +118,6 @@ describe("itemFormSchema — selección obligatoria", () => {
     expect(result.success).toBe(false);
   });
 
-  it("rechaza notifyDaysBefore vacío", () => {
-    const result = itemFormSchema.safeParse(buildValues({ notifyDaysBefore: "" }));
-    expect(result.success).toBe(false);
-  });
 });
 
 describe("toItemPayload", () => {
@@ -156,10 +151,5 @@ describe("toItemPayload", () => {
   it("recorta notes y lo deja undefined si queda vacío tras el trim", () => {
     const payload = toItemPayload(buildValues({ notes: "   " }));
     expect(payload.notes).toBeUndefined();
-  });
-
-  it("convierte notifyDaysBefore a number", () => {
-    const payload = toItemPayload(buildValues({ notifyDaysBefore: "7" }));
-    expect(payload.notifyDaysBefore).toBe(7);
   });
 });

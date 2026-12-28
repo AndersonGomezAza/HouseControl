@@ -210,8 +210,9 @@ model ReminderItem {
   recurrence              RecurrenceType @default(NONE)
   /// Solo tiene sentido si recurrence = CUSTOM_DAYS.
   recurrenceIntervalDays Int?
-  notifyDaysBefore       Int            @default(3)
-  notifyChannel          NotifyChannel  @default(EMAIL)
+  /// Ya no es configurable por ítem: todo ítem avisa en 3 hitos fijos antes
+  /// del vencimiento (7, 3 y 1 día), ver `src/lib/notifications/due-reminders.ts`.
+  notifyChannel          NotifyChannel  @default(BOTH)
   status                 ItemStatus     @default(PENDING)
   paidAt                 DateTime?
 
